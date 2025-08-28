@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkedIn Home — Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg: #f3f2ef;
+      --card: #fff;
+      --text: #191919;
+      --muted: #606060;
+      --line: #ddd;
+      --brand: #0a66c2; /* LinkedIn blue */
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      font-family:"Inter", system-ui, sans-serif;
+      color:var(--text);
+    }
+
+    .app{
+      display:grid;
+      grid-template-columns: 250px 1fr 300px;
+      gap:20px;
+      max-width: 1200px;
+      margin:0 auto;
+      padding:20px;
+    }
+
+    /* Navbar */
+    .navbar{
+      display:flex; align-items:center; justify-content:space-between;
+      background:#fff; border-bottom:1px solid var(--line);
+      padding:8px 20px; position:sticky; top:0; z-index:100;
+    }
+    .navbar .left{display:flex; align-items:center; gap:10px}
+    .navbar input{padding:8px 12px; border-radius:4px; border:1px solid var(--line); background:#eef3f8;}
+    .navbar .icons{display:flex; gap:20px;}
+    .navbar .icons i{font-size:22px; color:var(--muted); cursor:pointer}
+
+    /* Sidebar */
+    .sidebar{background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+    .profile-header{background:#e0e0e0; height:60px;}
+    .sidebar .profile{display:flex; flex-direction:column; align-items:center; padding:16px; margin-top:-30px}
+    .sidebar .avatar{width:72px; height:72px; border-radius:50%; border:2px solid #fff; object-fit:cover}
+    .sidebar .name{font-weight:700; margin-top:8px}
+    .sidebar .handle{color:var(--muted); font-size:14px}
+
+    /* Feed */
+    .feed{display:flex; flex-direction:column; gap:20px}
+    .composer, .post{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px}
+    .composer textarea{width:100%; border:none; resize:none; font-size:15px; outline:none}
+    .composer-actions{display:flex; justify-content:space-between; margin-top:8px}
+    .composer-actions button{display:flex; align-items:center; gap:6px; border:none; background:transparent; cursor:pointer; font-size:14px; color:var(--muted)}
+    .composer-actions i{font-size:18px}
+
+    .post-header{display:flex; align-items:center; gap:10px}
+    .post-header img{width:48px; height:48px; border-radius:50%}
+    .post-header .info{display:flex; flex-direction:column}
+    .post-header .info .name{font-weight:600}
+    .post-header .info .role{font-size:13px; color:var(--muted)}
+
+    .post p{margin:12px 0}
+    .post img{width:100%; border-radius:8px; margin-top:8px}
+
+    .post-actions{display:flex; justify-content:space-around; margin-top:12px; color:var(--muted)}
+    .post-actions button{display:flex; align-items:center; gap:6px; border:none; background:transparent; cursor:pointer; font-weight:500; font-size:14px}
+
+    /* Right column */
+    .right{display:flex; flex-direction:column; gap:20px}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px}
+    .card h3{margin:0 0 10px; font-size:16px}
+    .suggestion{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+    .suggestion img{width:40px; height:40px; border-radius:50%}
+    .suggestion .info{flex:1; margin-left:10px}
+    .suggestion .info .name{font-weight:600; font-size:14px}
+    .suggestion button{background:transparent; border:1px solid var(--brand); color:var(--brand); border-radius:20px; padding:4px 10px; cursor:pointer; font-weight:600; font-size:13px}
+
+    @media(max-width:1000px){
+      .app{grid-template-columns:1fr;}
+      .sidebar,.right{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="left">
+      <i class="ri-linkedin-box-fill" style="font-size:32px; color:var(--brand)"></i>
+      <input type="search" placeholder="Search" />
+    </div>
+    <div class="icons">
+      <i class="ri-home-5-line"></i>
+      <i class="ri-user-3-line"></i>
+      <i class="ri-briefcase-line"></i>
+      <i class="ri-message-3-line"></i>
+      <i class="ri-notification-3-line"></i>
+    </div>
+  </header>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-header"></div>
+      <div class="profile">
+        <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&h=200&fit=facearea" alt="Profile avatar">
+        <div class="name">Your Name</div>
+        <div class="handle">Web Designer | Student</div>
+      </div>
+    </aside>
+
+    <!-- Feed -->
+    <main class="feed">
+      <div class="composer">
+        <textarea placeholder="Start a post"></textarea>
+        <div class="composer-actions">
+          <button><i class="ri-image-2-line"></i>Photo</button>
+          <button><i class="ri-play-circle-line"></i>Video</button>
+          <button><i class="ri-calendar-event-line"></i>Event</button>
+          <button><i class="ri-article-line"></i>Write article</button>
+        </div>
+      </div>
+
+      <article class="post">
+        <div class="post-header">
+          <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=200&h=200&fit=facearea" alt="avatar">
+          <div class="info">
+            <div class="name">Alex Johnson</div>
+            <div class="role">Software Engineer at TechCorp</div>
+            <div class="gentle">3h • <i class="ri-earth-line"></i></div>
+          </div>
+        </div>
+        <p>Excited to share that I’ve completed my portfolio website redesign 🎉</p>
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" alt="post image">
+        <div class="post-actions">
+          <button><i class="ri-thumb-up-line"></i>Like</button>
+          <button><i class="ri-chat-3-line"></i>Comment</button>
+          <button><i class="ri-repeat-2-line"></i>Repost</button>
+          <button><i class="ri-send-plane-line"></i>Send</button>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post-header">
+          <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200&h=200&fit=facearea" alt="avatar">
+          <div class="info">
+            <div class="name">Design Daily</div>
+            <div class="role">UI/UX Insights</div>
+            <div class="gentle">6h • <i class="ri-earth-line"></i></div>
+          </div>
+        </div>
+        <p>Tip of the day: white space isn’t empty space, it’s breathing room for your content 💡</p>
+        <div class="post-actions">
+          <button><i class="ri-thumb-up-line"></i>Like</button>
+          <button><i class="ri-chat-3-line"></i>Comment</button>
+          <button><i class="ri-repeat-2-line"></i>Repost</button>
+          <button><i class="ri-send-plane-line"></i>Send</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Right column -->
+    <aside class="right">
+      <div class="card">
+        <h3>Add to your feed</h3>
+        <div class="suggestion">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&h=200&fit=facearea" alt="avatar">
+          <div class="info">
+            <div class="name">Frontend Mentor</div>
+            <div class="handle">Company</div>
+          </div>
+          <button>+ Follow</button>
+        </div>
+        <div class="suggestion">
+          <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=200&h=200&fit=facearea" alt="avatar">
+          <div class="info">
+            <div class="name">CSS Tricks</div>
+            <div class="handle">Community</div>
+          </div>
+          <button>+ Follow</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
